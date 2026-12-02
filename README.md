@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-18 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 428 章、449 个动画、1137 张复习卡片。
+19 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 440 章、461 个动画、1161 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | 具身智能 | [VLA 从零到 π0](https://wikieden.github.io/vla-from-scratch/) | 21 章 · 26 个动画 · 50 张复习卡片 | [源码](https://github.com/wikieden/vla-from-scratch) |
 |  | [具身导航 · VLN](https://wikieden.github.io/embodied-navigation-vln/) | 12 章 · 13 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/embodied-navigation-vln) |
 |  | [世界模型与 WAM 流派](https://wikieden.github.io/world-models-wam/) | 13 章 · 13 个动画 · 14 张复习卡片 | [源码](https://github.com/wikieden/world-models-wam) |
+|  | [生成式世界模型](https://wikieden.github.io/generative-world-models/) | 12 章 · 12 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/generative-world-models) |
 |  | [读懂 GR00T 2](https://wikieden.github.io/reading-gr00t2/) | 11 章 · 11 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/reading-gr00t2) |
 |  | [读懂 Gemini Robotics](https://wikieden.github.io/reading-gemini-robotics/) | 1 章 · 1 个动画 · 6 张复习卡片（连载中） | [源码](https://github.com/wikieden/reading-gemini-robotics) |
 |  | [RSI 与 WAM/VLA](https://wikieden.github.io/self-improving-robots/) | 1 章 · 1 个动画 · 10 张复习卡片（连载中） | [源码](https://github.com/wikieden/self-improving-robots) |
