@@ -7,7 +7,7 @@
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
 | 数学基础 | [数学与实验统计](https://wikieden.github.io/math-and-eval-stats/) | 66 章 · 66 个动画 · 215 张复习卡片 | [源码](https://github.com/wikieden/math-and-eval-stats) |
-| 算法一图流 | [经典算法一图流](https://wikieden.github.io/classic-algorithms/) | 32 章 · 32 个动画 · 0 张复习卡片 | [源码](https://github.com/wikieden/classic-algorithms) |
+|  | [经典算法一图流](https://wikieden.github.io/classic-algorithms/) | 32 章 · 32 个动画 · 0 张复习卡片 | [源码](https://github.com/wikieden/classic-algorithms) |
 | 大模型基础 | [从零读懂 Transformer](https://wikieden.github.io/transformer-visual/) | 24 章 · 24 个动画 · 70 张复习卡片 | [源码](https://github.com/wikieden/transformer-visual) |
 |  | [超越 Transformer](https://wikieden.github.io/beyond-transformer/) | 51 章 · 51 个动画 · 84 张复习卡片 | [源码](https://github.com/wikieden/beyond-transformer) |
 | 生成式模型 | [从零读懂扩散模型](https://wikieden.github.io/diffusion-from-scratch/) | 18 章 · 18 个动画 · 38 张复习卡片 | [源码](https://github.com/wikieden/diffusion-from-scratch) |
