@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-20 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 486 章、507 个动画、1207 张复习卡片。
+21 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 504 章、525 个动画、1243 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
@@ -14,6 +14,7 @@
 | 训练系统与 GPU | [PyTorch 从里到外](https://wikieden.github.io/pytorch-inside-out/) | 36 章 · 36 个动画 · 135 张复习卡片 | [源码](https://github.com/wikieden/pytorch-inside-out) |
 |  | [CUDA 从线程到 Tensor Core](https://wikieden.github.io/cuda-to-tensor-core/) | 27 章 · 27 个动画 · 64 张复习卡片 | [源码](https://github.com/wikieden/cuda-to-tensor-core) |
 |  | [从约束推导 AI Infra](https://wikieden.github.io/ai-infra-from-constraints/) | 67 章 · 68 个动画 · 222 张复习卡片（连载中） | [源码](https://github.com/wikieden/ai-infra-from-constraints) |
+| AI Agent | [从零造 Agent Harness](https://wikieden.github.io/agent-harness-from-scratch/) | 18 章 · 18 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/agent-harness-from-scratch) |
 | 强化学习 | [从零学强化学习](https://wikieden.github.io/rl-from-scratch/) | 24 章 · 33 个动画 · 42 张复习卡片 | [源码](https://github.com/wikieden/rl-from-scratch) |
 |  | [机器人运控与强化学习](https://wikieden.github.io/robot-motion-rl/) | 18 章 · 18 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/robot-motion-rl) |
 | 具身智能 | [VLA 从零到 π0](https://wikieden.github.io/vla-from-scratch/) | 21 章 · 26 个动画 · 50 张复习卡片 | [源码](https://github.com/wikieden/vla-from-scratch) |
@@ -21,7 +22,7 @@
 |  | [世界模型与 WAM 流派](https://wikieden.github.io/world-models-wam/) | 13 章 · 13 个动画 · 14 张复习卡片 | [源码](https://github.com/wikieden/world-models-wam) |
 |  | [生成式世界模型](https://wikieden.github.io/generative-world-models/) | 12 章 · 12 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/generative-world-models) |
 |  | [读懂 GR00T 2](https://wikieden.github.io/reading-gr00t2/) | 11 章 · 11 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/reading-gr00t2) |
-|  | [读懂 Gemini Robotics](https://wikieden.github.io/reading-gemini-robotics/) | 15 章 · 15 个动画 · 52 张复习卡片（连载中） | [源码](https://github.com/wikieden/reading-gemini-robotics) |
+|  | [读懂 Gemini Robotics](https://wikieden.github.io/reading-gemini-robotics/) | 15 章 · 15 个动画 · 52 张复习卡片 | [源码](https://github.com/wikieden/reading-gemini-robotics) |
 |  | [RSI 与 WAM/VLA](https://wikieden.github.io/self-improving-robots/) | 1 章 · 1 个动画 · 10 张复习卡片（连载中） | [源码](https://github.com/wikieden/self-improving-robots) |
 | 机器人系统 | [机器人软硬件架构](https://wikieden.github.io/robot-architecture/) | 10 章 · 14 个动画 · 40 张复习卡片 | [源码](https://github.com/wikieden/robot-architecture) |
 |  | [从零学 ROS 2](https://wikieden.github.io/ros2-from-scratch/) | 20 章 · 21 个动画 · 47 张复习卡片 | [源码](https://github.com/wikieden/ros2-from-scratch) |
