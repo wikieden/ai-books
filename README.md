@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-21 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 504 章、525 个动画、1243 张复习卡片。
+22 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 516 章、537 个动画、1279 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | 强化学习 | [从零学强化学习](https://wikieden.github.io/rl-from-scratch/) | 24 章 · 33 个动画 · 42 张复习卡片 | [源码](https://github.com/wikieden/rl-from-scratch) |
 |  | [机器人运控与强化学习](https://wikieden.github.io/robot-motion-rl/) | 18 章 · 18 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/robot-motion-rl) |
 | 具身智能 | [VLA 从零到 π0](https://wikieden.github.io/vla-from-scratch/) | 21 章 · 26 个动画 · 50 张复习卡片 | [源码](https://github.com/wikieden/vla-from-scratch) |
+|  | [具身数据采集与管线](https://wikieden.github.io/embodied-data-pipeline/) | 12 章 · 12 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/embodied-data-pipeline) |
 |  | [具身导航 · VLN](https://wikieden.github.io/embodied-navigation-vln/) | 12 章 · 13 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/embodied-navigation-vln) |
 |  | [世界模型与 WAM 流派](https://wikieden.github.io/world-models-wam/) | 13 章 · 13 个动画 · 14 张复习卡片 | [源码](https://github.com/wikieden/world-models-wam) |
 |  | [生成式世界模型](https://wikieden.github.io/generative-world-models/) | 12 章 · 12 个动画 · 24 张复习卡片 | [源码](https://github.com/wikieden/generative-world-models) |
