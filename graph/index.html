@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>知识图谱 · Physical AI 0-1-♾️</title><meta name="description" content="22 本书、526 章、1406 个概念、159 篇论文、365 条跨书链接。点节点看邻居，再点一次打开原文。">
+<title>知识图谱 · Physical AI 0-1-♾️</title><meta name="description" content="22 本书、526 章、1,406 个概念、159 篇论文、365 条跨书链接，近期新增 90 章。">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script><style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}}
@@ -100,11 +100,19 @@ details{border-radius:4px}
 :root[data-theme="light"] .lab{--bg:#f3f5f9;--fg:#0b1220;--mute:#5b6478;--line:#dde2ec;--card:#ffffff;--acc:#0d9488;--acc2:#7c3aed;--code:#eaeef5;--quote:#e9f6f4}:root[data-theme="sepia"] .lab{--bg:#f3f5f9;--fg:#0b1220;--mute:#5b6478;--line:#dde2ec;--card:#ffffff;--acc:#0d9488;--acc2:#7c3aed;--code:#eaeef5;--quote:#e9f6f4}:root[data-theme="green"] .lab{--bg:#f3f5f9;--fg:#0b1220;--mute:#5b6478;--line:#dde2ec;--card:#ffffff;--acc:#0d9488;--acc2:#7c3aed;--code:#eaeef5;--quote:#e9f6f4}
 
 .lab{background:var(--bg);color:var(--fg)}
-section.lab{position:relative;left:50%;width:100vw;margin-left:-50vw;padding:44px 0 40px;margin-top:56px;
- background:radial-gradient(40% 70% at 85% 0%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent),
- radial-gradient(35% 60% at 5% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),
- linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
-section.lab>.lin{max-width:1080px;margin:0 auto;padding:0 16px}
+/* 局部 C 区块做成页面里的一块圆角深色面板，四周留出纸面，不和纸面硬碰一条通栏直线 */
+section.lab{position:relative;isolation:isolate;overflow:hidden;width:min(1240px,calc(100vw - 32px));left:50%;transform:translateX(-50%);
+ margin:72px 0 64px;padding:56px 0 52px;border-radius:28px;border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+ box-shadow:0 1px 0 color-mix(in srgb,#fff 6%,transparent) inset,0 40px 80px -48px rgba(10,12,20,.55),0 12px 28px -18px rgba(10,12,20,.35)}
+/* 网格底纹和光晕单独一层，在面板边缘淡出 */
+section.lab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(45% 60% at 88% 0%,color-mix(in srgb,var(--acc2) 22%,transparent),transparent),
+ radial-gradient(40% 60% at 0% 100%,color-mix(in srgb,var(--acc) 15%,transparent),transparent),
+ linear-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0/40px 40px;
+ -webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(120% 90% at 50% 40%,#000 55%,transparent 100%)}
+@media (max-width:720px){section.lab{border-radius:20px;padding:40px 0 36px;margin:48px 0 40px}}
+section.lab>.lin{max-width:1080px;margin:0 auto;padding:0 28px}
 .lab a{color:var(--acc)}
 .lab h2,.lab h3{font-family:var(--sans);color:var(--fg);border:0}
 .lab h2::before{content:"// ";color:var(--acc);font-family:var(--mono);font-weight:400}
@@ -129,42 +137,62 @@ section.lab>.lin{max-width:1080px;margin:0 auto;padding:0 16px}
 
 body{overflow:hidden}
 .gwrap{position:fixed;left:0;right:0;bottom:0;top:var(--gtop,96px)}
-#g{position:absolute;inset:0}
-.gbar{position:absolute;left:12px;top:12px;z-index:5;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);
- border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.gbar h1{font-size:16px;margin:0 0 2px;border:0;padding:0} .gbar .sub{color:var(--mute);margin:0 0 8px}
-body.lab .gbar,body.lab .ginfo{border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px)}
-body.lab .gbar summary b{font-family:var(--mono);letter-spacing:.06em;color:var(--acc)}
-body.lab .ginfo .k{font-family:var(--mono)} body.lab .ginfo h2{font-family:var(--sans)}
-body.lab #g{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;opacity:1}
-.gbar input[type=search],.gbar select{width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--line);border-radius:8px;
- background:var(--bg);color:var(--fg);font:inherit;margin:2px 0 6px}
-.gbar .types{display:flex;flex-wrap:wrap;gap:2px 10px;margin:4px 0}
-.gbar label{cursor:pointer;white-space:nowrap} .gbar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:0}
-.gbar .row{display:flex;align-items:center;gap:6px;color:var(--mute)} .gbar .row input{flex:1}
-.gbar details summary{cursor:pointer;color:var(--mute)}
-.ginfo{position:absolute;right:12px;top:12px;z-index:5;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;
- background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;display:none;
- box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.ginfo .k{font-size:12px;color:var(--mute)} .ginfo h2{font-size:17px;margin:2px 0 6px;border:0;padding:0}
-.ginfo ul{margin:6px 0 0;padding-left:18px} .ginfo li{margin:1px 0} .ginfo li a{cursor:pointer}
+#g,#t3,#f3{position:absolute;inset:0}
+#t3,#f3{display:none} .m-terrain #t3,.m-solid #f3{display:block} .m-terrain #g,.m-solid #g{visibility:hidden}
+#g{background:linear-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0/40px 40px}
+#t3{background:radial-gradient(70% 60% at 50% 35%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent)}
+.gtool{position:absolute;left:12px;right:12px;top:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.gtool>*{pointer-events:auto}
+.gbox{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px}
+.gtool input{width:min(280px,60vw);padding:8px 12px;font:14px var(--sans);color:var(--fg)}
+.gtool input::placeholder{color:var(--mute)}
+.gtool button{font:13px var(--mono);color:var(--fg);padding:8px 14px;cursor:pointer}
+.gseg{display:inline-flex;padding:3px;gap:2px} .gseg button{border:0;background:none;border-radius:7px;padding:5px 12px;color:var(--mute)}
+.gseg button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.gstat{margin-left:auto;font:13px var(--mono);color:var(--mute);padding:8px 12px}
+.gfilter{position:absolute;left:12px;top:62px;z-index:7;width:min(320px,calc(100vw - 24px));padding:12px 14px;font-size:13px;line-height:1.6;display:none}
+.gfilter.open{display:block}
+.gfilter .h{font:600 12px var(--mono);color:var(--acc);letter-spacing:.08em;margin:4px 0}
+.gfilter .types{display:flex;flex-wrap:wrap;gap:2px 12px;margin:2px 0 8px} .gfilter label{cursor:pointer;white-space:nowrap}
+.gfilter .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.gfilter .row{display:flex;align-items:center;gap:8px;color:var(--mute)} .gfilter .row input{flex:1}
+.gfilter select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;margin:6px 0}
+.gfilter p{color:var(--mute);margin:8px 0 0;font-size:12px}
+.ginfo{position:absolute;right:12px;top:62px;z-index:6;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 140px);overflow:auto;
+ padding:12px 14px;font-size:14px;line-height:1.6;display:none}
+.ginfo .k{font:12px var(--mono);color:var(--mute)} .ginfo h2{font:650 17px/1.4 var(--sans);margin:2px 0 6px;border:0;padding:0}
+.ginfo h2::before{content:none} .ginfo ul{margin:6px 0 0;padding-left:18px} .ginfo li{margin:1px 0} .ginfo li a{cursor:pointer}
 .ginfo .x{float:right;cursor:pointer;color:var(--mute);border:0;background:none;font-size:18px;line-height:1}
-.gfoot{position:absolute;left:12px;bottom:10px;z-index:4;font-size:12px;color:var(--mute);max-width:60vw}
-@media (max-width:700px){.gbar details:not([open]) ~ *{display:none}.ginfo{top:auto;bottom:12px;max-height:45%}}
+.glegend{position:absolute;left:12px;bottom:58px;z-index:5;display:flex;flex-wrap:wrap;gap:4px 14px;padding:7px 12px;font:12px var(--mono);color:var(--mute);max-width:calc(100vw - 24px)}
+.glegend b{color:var(--fg);font-weight:500}
+.ghint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:5;padding:7px 14px;font:12px var(--sans);color:var(--mute);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+.gstar{position:absolute;right:12px;bottom:10px;z-index:5;display:flex;gap:6px;align-items:center;font-size:12px}
+.gstar img{height:20px;display:block}
+#tlabels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#tlabels div{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font:600 12.5px var(--sans);color:#e8ecf3;text-shadow:0 1px 3px #000,0 0 8px #000}
+#tlabels .pill{font-weight:500;font-size:12px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:999px;
+ background:rgba(7,9,13,.72);color:#e8ecf3;text-shadow:none} #tlabels .pill::before{content:"◈ ";color:var(--acc)}
+#tlabels .sel{font-size:13px;padding:3px 10px;border:1px solid #ffd27a;border-radius:6px;background:rgba(7,9,13,.85);text-shadow:none;color:#fff}
+#tlabels .tip{font-weight:400;font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(7,9,13,.85);text-shadow:none}
+.gload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:13px var(--mono);color:var(--mute);z-index:4}
+@media (max-width:760px){.gstat{display:none}.ghint{display:none}.glegend{bottom:44px}}
 </style></head><body class="lab">
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/" class="on">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/#projects">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="../index.html">知识</a><span class="sep">/</span><span>知识图谱</span></span><span class="wk-gh"><a href="https://github.com/wikieden/ai-books" title="在 GitHub 上给 ai-books 点星"><img src="https://img.shields.io/github/stars/wikieden/ai-books?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
 <header class="top"><div class="in"><a class="brand" href="../index.html">Physical AI 0-1-♾️</a><a href="../routes/">学习路线</a><a href="../glossary.html">全局词汇表</a><span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span></div></header>
-<div class="gwrap"><div id="g"></div>
-<div class="gbar"><details open><summary><b>知识图谱</b></summary>
-<p class="sub">22 本书、526 章、1406 个概念、159 篇论文、365 条跨书链接。点节点看邻居，再点一次打开原文。</p>
-<input id="gq" type="search" list="gnames" placeholder="搜索章节、概念、论文……" aria-label="搜索节点"><datalist id="gnames"></datalist>
-<div class="types"></div>
+<div class="gwrap m-2d"><div id="g"></div><div id="t3"></div><div id="f3"></div><div class="gload" id="gload" style="display:none"></div>
+<div class="gtool"><input class="gbox" id="gq" type="search" list="gnames" placeholder="搜索章节、概念、论文……" aria-label="搜索节点"><datalist id="gnames"></datalist>
+<button class="gbox" id="gfbtn" type="button">⌕ 筛选</button>
+<span class="gbox gseg" role="tablist" aria-label="看法"><button type="button" data-mode="2d">2D</button><button type="button" data-mode="terrain">3D 地形</button><button type="button" data-mode="solid">3D 立体</button></span>
+<span class="gbox gstat" id="gstat"></span></div>
+<div class="gbox gfilter" id="gfilter"><div class="h">节点类型</div><div class="types"></div>
 <div class="row">概念 / 论文至少出现在 <b id="minbv">2</b> 本书<input id="minb" type="range" min="1" max="6" value="2"></div>
 <select id="onlyb" aria-label="只看一本书"></select>
-</details></div>
-<div class="ginfo" id="ginfo"></div>
-<div class="gfoot">数据来自每章的“本章缩写”行、讲义之间的链接和正文里的 arXiv 编号，每次发布合集时自动重建。
-<a href="graph.json">graph.json</a> · <div class="wk-foot" style="display:inline-flex;margin:0;padding:2px 8px;border:0;background:none"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/ai-books" title="在 GitHub 上给 ai-books 点星"><img src="https://img.shields.io/github/stars/wikieden/ai-books?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div></div>
+<p>22 本书、526 章、1,406 个概念、159 篇论文、365 条跨书链接，近期新增 90 章。数据来自每章的“本章缩写”行、讲义之间的链接和正文里的 arXiv 编号，每次发布合集时自动重建。<a href="graph.json">下载 graph.json</a></p></div>
+<div class="gbox ginfo" id="ginfo"></div>
+<div class="gbox glegend" id="glegend"></div>
+<div class="gbox ghint" id="ghint"></div>
+<div class="gstar"><span class="wk-gh"><a href="https://github.com/wikieden/ai-books" title="在 GitHub 上给 ai-books 点星"><img src="https://img.shields.io/github/stars/wikieden/ai-books?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/force-graph@1.43.5/dist/force-graph.min.js"></script>
 <script>
@@ -174,12 +202,16 @@ var TYPES=[["direction","方向","#f97361"],["book","书","#60a5fa"],["chapter",
 var COLOR={},NAME={};TYPES.forEach(function(t){COLOR[t[0]]=t[2];NAME[t[0]]=t[1]});
 var ELABEL={belongs:"属于",refs:"链接到",uses:"用到概念",cites:"引用论文",explains:"原理见"};
 var on={direction:true,book:true,chapter:true,concept:true,paper:false,project:true};
-var minBooks=2,onlyBook="",sel=null,hi=new Set(),hiL=new Set(),G=null,DATA=null,byId={},adj={};
-var el=document.getElementById("g"),info=document.getElementById("ginfo");
-function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888"}
+var minBooks=2,onlyBook="",sel=null,hi=new Set(),hiL=new Set(),G=null,DATA=null,byId={},adj={},deg={},mode="2d";
+var root=document.querySelector(".gwrap"),el=document.getElementById("g"),info=document.getElementById("ginfo");
+var HINT={"2d":"点节点看邻居 · 再点一次打开原文 · 拖动画布平移 · 滚轮缩放",
+ terrain:"点节点聚焦 · 拖空白旋转 · 滚轮缩放 · 右键平移 · 双击回到全景",
+ solid:"点节点聚焦 · 拖动旋转 · 滚轮缩放 · 右键平移"};
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888"}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function setTop(){var n=document.querySelector(".wk-nav"),h=document.querySelector("header.top");
  document.documentElement.style.setProperty("--gtop",((n?n.offsetHeight:0)+(h?h.offsetHeight:0))+"px");
- if(G)G.width(el.clientWidth).height(el.clientHeight)}
+ if(G)G.width(el.clientWidth).height(el.clientHeight);if(T)T.resize();if(F3)F3.width(root.clientWidth).height(root.clientHeight)}
 function visible(n){
  if(!on[n.type])return false;
  if((n.type==="concept"||n.type==="paper")&&(n.nbooks||1)<minBooks)return false;
@@ -189,19 +221,19 @@ function visible(n){
   if(n.type==="concept"||n.type==="paper")return adj[n.id].some(function(m){return byId[m].book===onlyBook});
  }
  return true}
-function size(n){return n.type==="direction"?7:n.type==="book"?9:n.type==="project"?6:n.type==="chapter"?1.4:
- 1+Math.min(6,(n.nbooks||1)*0.8)}
+function size(n){return n.type==="direction"?7:n.type==="book"?9:n.type==="project"?6:n.type==="chapter"?1.4:1+Math.min(6,(n.nbooks||1)*0.8)}
 function ends(l){return [typeof l.source==="object"?l.source.id:l.source,typeof l.target==="object"?l.target.id:l.target]}
+function stats(){var vn=DATA.nodes.filter(visible).length,ve=DATA.links.filter(function(l){var e=ends(l);return visible(byId[e[0]])&&visible(byId[e[1]])}).length;
+ document.getElementById("gstat").textContent=vn+" / "+DATA.nodes.length+" 节点 · "+ve+" 边"}
 function pick(n){sel=n;hi=new Set();hiL=new Set();
  if(n){hi.add(n.id);adj[n.id].forEach(function(m){hi.add(m)});DATA.links.forEach(function(l){var e=ends(l);if(e[0]===n.id||e[1]===n.id)hiL.add(l)})}
- show(n)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ show(n);if(T)T.select(n)}
 function show(n){if(!n){info.style.display="none";return}
  var h='<button class="x" title="关闭" onclick="window.__gpick(null)">×</button><div class="k">'+NAME[n.type]+(n.group?" · "+esc(n.group):"")+
-  (n.book&&n.type==="chapter"?" · "+esc(byId["b:"+n.book].label):"")+'</div><h2>'+esc(n.label)+'</h2>';
+  (n.book&&n.type==="chapter"?" · "+esc(byId["b:"+n.book].label):"")+(n["new"]?" · 近期新增":"")+'</div><h2>'+esc(n.label)+'</h2>';
  if(n.type==="concept")h+='<p>出现在 '+n.nbooks+' 本书的 '+n.nch+' 章。</p>';
  if(n.type==="paper"&&n.ctx)h+='<p>'+esc(n.ctx)+'</p>';
- if(n.type==="direction")h+='<p>覆盖：'+esc(n.coverage)+'</p>';
+ if(n.type==="direction")h+='<p>覆盖：'+esc(n.coverage)+' · <a href="../routes/'+esc(n.id.slice(2))+'.html">看这条学习路线 →</a></p>';
  if(n.blurb)h+='<p>'+esc(n.blurb)+(n.status==="upcoming"?"（即将开源）":"")+'</p>';
  if(n.url)h+='<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener">打开 ↗</a></p>';
  var groups={};DATA.links.forEach(function(l){var e=ends(l),o=e[0]===n.id?e[1]:e[1]===n.id?e[0]:null;if(!o)return;
@@ -213,11 +245,148 @@ function show(n){if(!n){info.style.display="none";return}
  info.innerHTML=h;info.style.display="block";
  info.querySelectorAll("a[data-id]").forEach(function(a){a.onclick=function(){focus(byId[a.dataset.id])}})}
 function focus(n){if(!n)return;if(!visible(n)){on[n.type]=true;minBooks=1;onlyBook="";sync();refresh()}
- pick(n);setTimeout(function(){if(n.x!=null){G.centerAt(n.x,n.y,600);G.zoom(Math.max(G.zoom(),n.type==="chapter"||n.type==="concept"||n.type==="paper"?2.2:1.1),600)}},n.x==null?400:0)}
+ pick(n);
+ if(mode==="2d")setTimeout(function(){if(n.x!=null){G.centerAt(n.x,n.y,600);G.zoom(Math.max(G.zoom(),n.type==="chapter"||n.type==="concept"||n.type==="paper"?2.2:1.1),600)}},n.x==null?400:0);
+ if(mode==="terrain"&&T)T.fly(n);
+ if(mode==="solid"&&F3){var m=F3.graphData().nodes.find(function(x){return x.id===n.id});if(m&&m.x!=null){var d=1+90/Math.hypot(m.x,m.y,m.z||1);
+  F3.cameraPosition({x:m.x*d,y:m.y*d,z:m.z*d},m,900)}}}
 window.__gpick=pick;
-function refresh(){G.nodeVisibility(visible).linkVisibility(function(l){var e=ends(l);return visible(byId[e[0]])&&visible(byId[e[1]])})}
+var dirty=0;
+function refresh(){G.nodeVisibility(visible).linkVisibility(function(l){var e=ends(l);return visible(byId[e[0]])&&visible(byId[e[1]])});stats();
+ dirty++;if(mode==="terrain")rebuildSoon();if(mode==="solid")build3D()}
+var rbt=null;function rebuildSoon(){clearTimeout(rbt);rbt=setTimeout(function(){if(T){T.dispose();T=null}enterTerrain()},500)}
 function sync(){document.querySelectorAll(".types input").forEach(function(i){i.checked=on[i.value]});
  document.getElementById("minb").value=minBooks;document.getElementById("minbv").textContent=minBooks;document.getElementById("onlyb").value=onlyBook}
+function loadScript(src){return new Promise(function(ok,bad){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
+
+/* ---------- 3D 地形 ---------- */
+var T=null,threeReady=null;
+function needThree(){if(!threeReady)threeReady=(window.THREE?Promise.resolve():loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js")).then(function(){return THREE.OrbitControls?0:loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js")});return threeReady}
+function enterTerrain(){var box=document.getElementById("t3"),ld=document.getElementById("gload");ld.style.display="block";ld.textContent="正在铺地形……";
+ needThree().then(function(){var go=function(){if(T){T.resize();ld.style.display="none";return}T=makeTerrain(box);ld.style.display="none";if(sel)T.select(sel)};
+  go()}).catch(function(){ld.textContent="3D 脚本加载失败，请检查网络"})}
+/* 地形布局：每本书一块地盘（按书之间的互链拉近、互相挤开），章节在书的地盘里排成葵花籽，概念和论文落在相连章节的中间 */
+function terrainLayout(vis,vset,S){
+ function hs(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;return ((h>>>0)%1000)/1000}
+ var bk=vis.filter(function(n){return n.type==="book"}),nch={},chs={};
+ vis.forEach(function(n){if(n.type==="chapter"){nch[n.book]=(nch[n.book]||0)+1;(chs[n.book]=chs[n.book]||[]).push(n)}});
+ var W={};DATA.links.forEach(function(l){if(l.type!=="refs")return;var e=ends(l),a=byId[e[0]],b=byId[e[1]];if(!vset[e[0]]||!vset[e[1]]||a.book===b.book)return;
+  var k=a.book<b.book?a.book+"|"+b.book:b.book+"|"+a.book;W[k]=(W[k]||0)+1});
+ var nb=bk.length,c=[],rad=[];bk.forEach(function(b,i){var r=S*0.33*Math.sqrt((i+.5)/Math.max(nb,1)),t=i*2.39996;c.push([Math.cos(t)*r,Math.sin(t)*r]);rad.push(5+2.3*Math.sqrt(nch[b.book]||1))});
+ for(var it=0;it<400;it++){for(var i=0;i<nb;i++)for(var j=i+1;j<nb;j++){var dx=c[j][0]-c[i][0],dz=c[j][1]-c[i][1],dist=Math.hypot(dx,dz)||0.01,ux=dx/dist,uz=dz/dist,minD=rad[i]+rad[j]+7,f=0;
+   if(dist<minD)f=-(minD-dist)*0.5;else{var a=bk[i].book,b=bk[j].book,w=W[a<b?a+"|"+b:b+"|"+a]||0;if(w)f=Math.min(0.06,0.012*Math.log(1+w))*(dist-minD)}
+   c[i][0]+=ux*f;c[i][1]+=uz*f;c[j][0]-=ux*f;c[j][1]-=uz*f}
+  for(i=0;i<nb;i++){c[i][0]*=0.995;c[i][1]*=0.995;var r=Math.hypot(c[i][0],c[i][1]),lim=S*0.4-rad[i];if(r>lim){c[i][0]*=lim/r;c[i][1]*=lim/r}}}
+ var P={};bk.forEach(function(b,i){P[b.id]=c[i];var list=(chs[b.book]||[]).slice().sort(function(x,y){return (+x.num||0)-(+y.num||0)}),n=list.length,ph=hs(b.id)*6.28;
+  list.forEach(function(ch,k){var r=rad[i]*0.9*Math.sqrt((k+.5)/n),t=ph+k*2.39996;P[ch.id]=[c[i][0]+Math.cos(t)*r,c[i][1]+Math.sin(t)*r]})});
+ for(var pass=0;pass<3;pass++)vis.forEach(function(n){if(P[n.id]&&(n.type==="chapter"||n.type==="book"))return;var sx=0,sz=0,k=0;
+  adj[n.id].forEach(function(m){if(vset[m]&&P[m]&&byId[m].type!=="concept"&&byId[m].type!=="paper"||(pass>0&&vset[m]&&P[m])){sx+=P[m][0];sz+=P[m][1];k++}});
+  if(k){var j1=(hs(n.id)-.5)*6,j2=(hs(n.id+"z")-.5)*6;P[n.id]=[sx/k+j1,sz/k+j2]}else if(pass===2){var t=hs(n.id)*6.28;P[n.id]=[Math.cos(t)*S*0.42,Math.sin(t)*S*0.42]}});
+ return P}
+
+function makeTerrain(box){
+ var vis=DATA.nodes.filter(function(n){return visible(n)}),S=220,N=200,H=52,cell=S/(N-1);
+ var vset={};vis.forEach(function(n){vset[n.id]=1});
+ var d={};DATA.links.forEach(function(l){var e=ends(l);if(vset[e[0]]&&vset[e[1]]){d[e[0]]=(d[e[0]]||0)+1;d[e[1]]=(d[e[1]]||0)+1}});
+ var LP=terrainLayout(vis,vset,S);function P(n){return LP[n.id]||[0,0]}
+ var hf=new Float32Array(N*N),sig=S/44,R=Math.ceil(3*sig/cell),inv=1/(2*sig*sig);
+ vis.forEach(function(n){if(n.type==="book"||n.type==="direction")return;var p=P(n),w=n.type==="chapter"?0.6+0.5*Math.log(1+(d[n.id]||0)):0.22*Math.log(1+(d[n.id]||0)),gx=Math.round((p[0]+S/2)/cell),gz=Math.round((p[1]+S/2)/cell);
+  for(var dz=-R;dz<=R;dz++){var iz=gz+dz;if(iz<0||iz>=N)continue;for(var dx=-R;dx<=R;dx++){var ix=gx+dx;if(ix<0||ix>=N)continue;
+   var r2=(dx*dx+dz*dz)*cell*cell;hf[iz*N+ix]+=w*Math.exp(-r2*inv)}}});
+ var mx=0;for(var i=0;i<hf.length;i++)if(hf[i]>mx)mx=hf[i];
+ for(i=0;i<hf.length;i++){var u=(i%N)/(N-1)*2-1,v=Math.floor(i/N)/(N-1)*2-1,edge=1-Math.min(1,Math.max(0,(Math.hypot(u,v)-0.78)/0.3));hf[i]=Math.pow(hf[i]/(mx||1),0.8)*H*edge}
+ function hAt(x,z){var fx=(x+S/2)/cell,fz=(z+S/2)/cell,ix=Math.max(0,Math.min(N-2,Math.floor(fx))),iz=Math.max(0,Math.min(N-2,Math.floor(fz))),tx=fx-ix,tz=fz-iz;
+  var a=hf[iz*N+ix],b=hf[iz*N+ix+1],c=hf[(iz+1)*N+ix],e=hf[(iz+1)*N+ix+1];return (a*(1-tx)+b*tx)*(1-tz)+(c*(1-tx)+e*tx)*tz}
+ var R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio||1,2));box.innerHTML="";box.appendChild(R3.domElement);
+ var lab=document.createElement("div");lab.id="tlabels";box.appendChild(lab);
+ var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,1,2000);cam.position.set(0,150,215);
+ var ctl=new THREE.OrbitControls(cam,R3.domElement);ctl.target.set(0,12,0);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*0.47;
+ ctl.minDistance=40;ctl.maxDistance=520;ctl.autoRotate=true;ctl.autoRotateSpeed=0.35;ctl.addEventListener("start",function(){ctl.autoRotate=false});
+ scene.add(new THREE.HemisphereLight(0xbcd6ff,0x0b1020,0.9));var dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(60,120,40);scene.add(dl);
+ var geo=new THREE.PlaneGeometry(S,S,N-1,N-1);geo.rotateX(-Math.PI/2);var pos=geo.attributes.position;for(i=0;i<pos.count;i++)pos.setY(i,hf[i]);geo.computeVertexNormals();
+ var mat=new THREE.ShaderMaterial({transparent:true,extensions:{derivatives:true},
+  uniforms:{uH:{value:H},uS:{value:S/2}},
+  vertexShader:"varying float vH;varying vec3 vN;varying vec2 vXZ;uniform float uH;uniform float uS;void main(){vH=position.y/uH;vN=normal;vXZ=position.xz/uS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+  fragmentShader:"varying float vH;varying vec3 vN;varying vec2 vXZ;void main(){vec3 lo=vec3(0.04,0.09,0.18),mi=vec3(0.22,0.47,0.82),hi=vec3(0.98,0.62,0.18),pk=vec3(1.0,0.93,0.78);"+
+   "vec3 c=mix(lo,mi,smoothstep(0.0,0.32,vH));c=mix(c,hi,smoothstep(0.42,0.78,vH));c=mix(c,pk,smoothstep(0.86,1.0,vH));"+
+   "float l=max(dot(normalize(vN),normalize(vec3(0.35,1.0,0.25))),0.0);c*=0.45+0.7*l;"+
+   "float k=vH*14.0;float f=abs(fract(k-0.5)-0.5)/max(fwidth(k),1e-4);float ln=1.0-min(f,1.0);c=mix(c,vec3(0.82,0.92,1.0),ln*0.38*smoothstep(0.015,0.08,vH));"+
+   "float r=length(vXZ);float a=1.0-smoothstep(0.82,1.02,r);gl_FragColor=vec4(c,a*0.96);}"});
+ var mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
+ // 节点：普通节点用点，枢纽用球
+ var hubSet={};vis.forEach(function(n){if(n.type==="project"||(n.type!=="direction"&&n.type!=="book"&&(d[n.id]||0)>=30))hubSet[n.id]=1});
+ var ptsArr=[],cols=[],idx=[];vis.forEach(function(n){if(n.type==="book"||n.type==="direction"||hubSet[n.id])return;var p=P(n);ptsArr.push(p[0],hAt(p[0],p[1])+0.9,p[1]);var c=new THREE.Color(COLOR[n.type]);cols.push(c.r,c.g,c.b);idx.push(n)});
+ var pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.Float32BufferAttribute(ptsArr,3));pg.setAttribute("color",new THREE.Float32BufferAttribute(cols,3));
+ var pts=new THREE.Points(pg,new THREE.PointsMaterial({size:1.7,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false}));scene.add(pts);
+ var hubs=vis.filter(function(n){return n.type==="book"||n.type==="project"||(n.type!=="direction"&&(d[n.id]||0)>=30)}),hubMesh=[];
+ hubs.forEach(function(n){var p=P(n),r=n.type==="book"?2.2:0.7+Math.log(1+(d[n.id]||0))*0.32,m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),new THREE.MeshStandardMaterial({color:COLOR[n.type],emissive:COLOR[n.type],emissiveIntensity:0.35,roughness:0.5,transparent:true,opacity:0.9}));
+  m.position.set(p[0],hAt(p[0],p[1])+r+0.6,p[1]);m.userData.n=n;scene.add(m);hubMesh.push(m)});
+ // 近期新增：贴地光圈
+ vis.forEach(function(n){if(!n["new"])return;var p=P(n),g=new THREE.RingGeometry(1.6,2.1,28);g.rotateX(-Math.PI/2);
+  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:0.75,side:THREE.DoubleSide}));m.position.set(p[0],hAt(p[0],p[1])+0.5,p[1]);scene.add(m)});
+ // 社区疆界：每本书的章节圈一圈虚线
+ var books={};vis.forEach(function(n){if(n.type==="chapter"){(books[n.book]=books[n.book]||[]).push(P(n))}});var labels=[];
+ Object.keys(books).forEach(function(b){var ps=books[b];if(ps.length<3)return;var mx_=0,mz=0;ps.forEach(function(p){mx_+=p[0];mz+=p[1]});mx_/=ps.length;mz/=ps.length;
+  var ds=ps.map(function(p){return Math.hypot(p[0]-mx_,p[1]-mz)}).sort(function(a,b){return a-b}),rad=Math.max(5,ds[Math.floor(ds.length*0.8)]*1.1),ring=[];
+  for(var k=0;k<=96;k++){var t=k/96*Math.PI*2,x=mx_+Math.cos(t)*rad,z=mz+Math.sin(t)*rad;ring.push(new THREE.Vector3(x,hAt(x,z)+0.7,z))}
+  var lg=new THREE.BufferGeometry().setFromPoints(ring),line=new THREE.Line(lg,new THREE.LineDashedMaterial({color:0xa5b4fc,dashSize:2.2,gapSize:1.6,transparent:true,opacity:0.55}));
+  line.computeLineDistances();scene.add(line);
+  var bn=byId["b:"+b];var bp=P(bn);labels.push({el:mk(bn.label,""),v:new THREE.Vector3(bp[0],hAt(bp[0],bp[1])+7,bp[1]),n:bn,pri:100+ps.length})});
+ vis.forEach(function(n){if(n.type!=="direction")return;var p=P(n);labels.push({el:mk(n.label,"pill"),v:new THREE.Vector3(p[0],hAt(p[0],p[1])+3,p[1]),n:n,pri:(d[n.id]||0)})});
+ labels.sort(function(a,b){return b.pri-a.pri});
+ function mk(t,c){var e=document.createElement("div");e.textContent=t.length>16?t.slice(0,15)+"…":t;if(c)e.className=c;lab.appendChild(e);return e}
+ var selEl=mk("","sel"),tipEl=mk("","tip");selEl.style.display="none";tipEl.style.display="none";var selV=null,tipV=null;
+ var ray=new THREE.Raycaster();ray.params.Points.threshold=1.6;var mouse=new THREE.Vector2();
+ function hit(ev){var r=R3.domElement.getBoundingClientRect();mouse.x=(ev.clientX-r.left)/r.width*2-1;mouse.y=-(ev.clientY-r.top)/r.height*2+1;ray.setFromCamera(mouse,cam);
+  var hs=ray.intersectObjects(hubMesh);if(hs.length)return hs[0].object.userData.n;var ps=ray.intersectObject(pts);return ps.length?idx[ps[0].index]:null}
+ var down=null;R3.domElement.addEventListener("pointerdown",function(e){down=[e.clientX,e.clientY]});
+ R3.domElement.addEventListener("pointerup",function(e){if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;var n=hit(e);if(n){if(n===sel&&n.url)window.open(n.url,"_blank","noopener");else{pick(n);api.fly(n)}}});
+ R3.domElement.addEventListener("dblclick",function(){ctl.target.set(0,12,0);cam.position.set(0,150,215)});
+ R3.domElement.addEventListener("pointermove",function(e){if(e.buttons)return;var n=hit(e);if(n){tipEl.textContent=n.label.length>28?n.label.slice(0,27)+"…":n.label;tipEl.style.display="block";
+  var p=P(n);tipV=new THREE.Vector3(p[0],hAt(p[0],p[1])+3,p[1]);R3.domElement.style.cursor="pointer"}else{tipEl.style.display="none";tipV=null;R3.domElement.style.cursor=""}});
+ var v=new THREE.Vector3(),run=true,fly=null;
+ function place(e,vec){v.copy(vec).project(cam);if(v.z>1){e.style.display="none";return null}e.style.display="block";var x=(v.x+1)/2*box.clientWidth,y=(1-v.y)/2*box.clientHeight;e.style.left=x+"px";e.style.top=y+"px";return [x,y]}
+ function loop(){if(!run)return;requestAnimationFrame(loop);if(mode!=="terrain")return;
+  if(fly){var t=Math.min(1,(performance.now()-fly.t0)/900),e=t*t*(3-2*t);ctl.target.lerpVectors(fly.a,fly.b,e);cam.position.lerpVectors(fly.ca,fly.cb,e);if(t>=1)fly=null}
+  ctl.update();R3.render(scene,cam);var dist=cam.position.distanceTo(ctl.target);
+  var taken=[];labels.forEach(function(L){var q=place(L.el,L.v);if(!q)return;if(!L.w){L.w=L.el.offsetWidth+6;L.h=L.el.offsetHeight+4}
+   var r=[q[0]-L.w/2,q[1]-L.h,q[0]+L.w/2,q[1]],hit_=taken.some(function(t){return r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1]});
+   L.el.style.visibility=hit_?"hidden":"visible";if(!hit_)taken.push(r);if(L.el.className==="pill")L.el.style.opacity=dist<300?1:0.7});
+  if(selV)place(selEl,selV);if(tipV)place(tipEl,tipV)}
+ var api={resize:function(){var w=box.clientWidth,h=box.clientHeight;R3.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()},
+  select:function(n){if(!n||!vset[n.id]){selEl.style.display="none";selV=null;return}var p=P(n);selV=new THREE.Vector3(p[0],hAt(p[0],p[1])+4,p[1]);selEl.textContent=n.label.length>30?n.label.slice(0,29)+"…":n.label},
+  fly:function(n){if(!vset[n.id])return;ctl.autoRotate=false;var p=P(n),b=new THREE.Vector3(p[0],hAt(p[0],p[1]),p[1]),off=cam.position.clone().sub(ctl.target).setLength(95);
+   fly={t0:performance.now(),a:ctl.target.clone(),b:b,ca:cam.position.clone(),cb:b.clone().add(off)}},
+  dispose:function(){run=false;R3.dispose();box.innerHTML=""}};
+ api.resize();loop();return api}
+
+/* ---------- 3D 立体 ---------- */
+var F3=null,f3Ready=null,f3dirty=-1;
+function build3D(){var box=document.getElementById("f3"),ld=document.getElementById("gload");
+ if(F3&&f3dirty===dirty){ld.style.display="none";return}ld.style.display="block";ld.textContent="正在加载 3D……";
+ if(!f3Ready)f3Ready=loadScript("https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.3/dist/3d-force-graph.min.js");
+ f3Ready.then(function(){ld.style.display="none";f3dirty=dirty;
+  var nodes=DATA.nodes.filter(visible).map(function(n){return {id:n.id,type:n.type,label:n.label,nbooks:n.nbooks}}),vs={};nodes.forEach(function(n){vs[n.id]=1});
+  var links=DATA.links.filter(function(l){var e=ends(l);return vs[e[0]]&&vs[e[1]]}).map(function(l){var e=ends(l);return {source:e[0],target:e[1],type:l.type,cross:l.cross}});
+  if(!F3){F3=new ForceGraph3D(box).backgroundColor("rgba(0,0,0,0)").showNavInfo(false).cooldownTicks(200).onEngineStop(function(){if(!F3.fitted&&!sel){F3.fitted=1;F3.zoomToFit(700,30)}});setTimeout(function(){if(F3&&!F3.fitted&&!sel)F3.zoomToFit(700,30)},3000);F3
+   .nodeColor(function(n){return COLOR[n.type]}).nodeVal(function(n){return size(n)}).nodeOpacity(0.92).nodeResolution(10)
+   .nodeLabel(function(n){return esc(n.label)+" · "+NAME[n.type]})
+   .linkColor(function(l){return l.cross?"rgba(249,115,97,.55)":"rgba(160,170,190,.25)"}).linkWidth(function(l){return l.cross?0.6:0})
+   .onNodeClick(function(m){var n=byId[m.id];if(n===sel&&n.url)window.open(n.url,"_blank","noopener");else focus(n)})
+   .width(root.clientWidth).height(root.clientHeight)}
+  F3.graphData({nodes:nodes,links:links})}).catch(function(){ld.textContent="3D 脚本加载失败，请检查网络"})}
+
+/* ---------- 模式切换 ---------- */
+function setMode(m){mode=m;root.classList.remove("m-2d","m-terrain","m-solid");root.classList.add("m-"+m);
+ document.querySelectorAll(".gseg button").forEach(function(b){b.classList.toggle("on",b.dataset.mode===m)});
+ document.getElementById("ghint").textContent=HINT[m];
+ document.getElementById("glegend").innerHTML=m==="terrain"?
+  '<span>▲ 山高 = <b>连接度</b></span><span>〰 等高线 = <b>海拔层级</b></span><span>● 球径 = <b>枢纽权重</b></span><span>◌ 虚线 = <b>一本书的疆界</b></span><span><span style="color:#5eead4">◎</span> = <b>近期新增</b></span>':
+  TYPES.map(function(t){return '<span><span style="color:'+t[2]+'">●</span> '+t[1]+'</span>'}).join("")+(m==="2d"?'<span><span style="color:#f97361">—</span> 跨书链接</span>':'');
+ if(m==="terrain")enterTerrain();else document.getElementById("gload").style.display="none";
+ if(m==="solid")build3D();
+ try{history.replaceState(null,"",location.pathname+location.search+(sel?"#"+encodeURIComponent(sel.id):"")+(m!=="2d"?(sel?"&":"#")+"mode="+m:""))}catch(e){}}
+
 fetch("graph.json").then(function(r){return r.json()}).then(function(d){DATA=d;
  d.nodes.forEach(function(n){byId[n.id]=n;adj[n.id]=[]});
  d.links.forEach(function(l){adj[l.source].push(l.target);adj[l.target].push(l.source)});
@@ -233,23 +402,27 @@ fetch("graph.json").then(function(r){return r.json()}).then(function(d){DATA=d;
  var q=document.getElementById("gq");q.onchange=function(){var v=q.value.trim().toLowerCase();if(!v)return;
   var hit=d.nodes.find(function(n){return n.label.toLowerCase()===v})||d.nodes.find(function(n){return n.label.toLowerCase().indexOf(v)>=0});
   if(hit)focus(hit)};
+ document.getElementById("gfbtn").onclick=function(){document.getElementById("gfilter").classList.toggle("open")};
+ document.querySelectorAll(".gseg button").forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});
  setTop();
  G=ForceGraph()(el).graphData(d).backgroundColor("rgba(0,0,0,0)").width(el.clientWidth).height(el.clientHeight)
   .nodeId("id").nodeVal(size).nodeLabel(function(n){return esc(n.label)+" · "+NAME[n.type]})
   .nodeColor(function(n){return sel&&!hi.has(n.id)?"rgba(140,148,166,.18)":COLOR[n.type]})
-  .linkColor(function(l){return hiL.has(l)?css("--acc"):l.cross?"rgba(224,96,58,.35)":"rgba(140,148,166,.16)"})
+  .linkColor(function(l){return hiL.has(l)?css("--acc"):l.cross?"rgba(249,115,97,.4)":"rgba(140,148,166,.16)"})
   .linkWidth(function(l){return hiL.has(l)?1.6:l.cross?0.8:0.4})
   .nodeCanvasObjectMode(function(){return "after"})
   .nodeCanvasObject(function(n,ctx,s){var big=n.type==="direction"||n.type==="book"||n.type==="project";
-   if(!(big&&s>0.7)&&!(hi.has(n.id)&&s>1.2)&&!(s>3.5&&n.type!=="chapter"))return;
+   if(!(n.type==="book"&&s>0.3)&&!(big&&s>0.7)&&!(hi.has(n.id)&&s>1.2)&&!(s>3.5&&n.type!=="chapter"))return;
    var fs=(big?12:10)/s;ctx.font=(big?"600 ":"")+fs+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="top";
    ctx.fillStyle=sel&&!hi.has(n.id)?"rgba(140,148,166,.35)":css("--fg");ctx.fillText(n.label.length>18?n.label.slice(0,17)+"…":n.label,n.x,n.y+Math.sqrt(size(n))*4+1)})
   .onNodeClick(function(n){if(n===sel&&n.url)window.open(n.url,"_blank","noopener");else pick(n)})
   .onBackgroundClick(function(){pick(null)})
-  .cooldownTicks(260);
+  .cooldownTicks(260).onEngineStop(function(){if(!G.fitted&&!sel){G.fitted=1;G.zoomToFit(700,50)}});
  G.d3Force("charge").strength(-28);G.d3Force("link").distance(function(l){return l.type==="belongs"?18:l.type==="uses"?34:46});
  refresh();
- var h=location.hash.slice(1);if(h)setTimeout(function(){focus(byId[decodeURIComponent(h)])},1200);
+ var h=decodeURIComponent(location.hash.slice(1)),mm=(h.match(/(?:^|&)mode=(\w+)/)||[])[1],nid=h.split("&")[0];if(nid.indexOf("mode=")===0)nid="";
+ setMode(mm==="terrain"||mm==="solid"?mm:"2d");
+ if(nid&&byId[nid])setTimeout(function(){focus(byId[nid])},mm==="terrain"?2600:1200);
 });
 window.addEventListener("resize",setTop);
 })();
