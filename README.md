@@ -7,13 +7,13 @@
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
 | 数学基础 | [数学与实验统计](https://wikieden.github.io/math-and-eval-stats/) | 66 章 · 66 个动画 · 215 张复习卡片 | [源码](https://github.com/wikieden/math-and-eval-stats) |
-|  | [经典算法一图流](https://wikieden.github.io/classic-algorithms/) | 32 章 · 32 个动画 · 0 张复习卡片 | [源码](https://github.com/wikieden/classic-algorithms) |
+|  | [经典算法一图流](https://wikieden.github.io/classic-algorithms/) | 32 章 · 32 个动画 | [源码](https://github.com/wikieden/classic-algorithms) |
 | 大模型基础 | [从零读懂 Transformer](https://wikieden.github.io/transformer-visual/) | 24 章 · 24 个动画 · 70 张复习卡片 | [源码](https://github.com/wikieden/transformer-visual) |
 |  | [超越 Transformer](https://wikieden.github.io/beyond-transformer/) | 51 章 · 51 个动画 · 84 张复习卡片 | [源码](https://github.com/wikieden/beyond-transformer) |
 | 生成式模型 | [从零读懂扩散模型](https://wikieden.github.io/diffusion-from-scratch/) | 18 章 · 18 个动画 · 38 张复习卡片 | [源码](https://github.com/wikieden/diffusion-from-scratch) |
 | 训练系统与 GPU | [PyTorch 从里到外](https://wikieden.github.io/pytorch-inside-out/) | 36 章 · 36 个动画 · 135 张复习卡片 | [源码](https://github.com/wikieden/pytorch-inside-out) |
 |  | [CUDA 从线程到 Tensor Core](https://wikieden.github.io/cuda-to-tensor-core/) | 27 章 · 27 个动画 · 64 张复习卡片 | [源码](https://github.com/wikieden/cuda-to-tensor-core) |
-|  | [从约束推导 AI Infra](https://wikieden.github.io/ai-infra-from-constraints/) | 67 章 · 68 个动画 · 222 张复习卡片（连载中） | [源码](https://github.com/wikieden/ai-infra-from-constraints) |
+|  | [从约束推导 AI Infra](https://wikieden.github.io/ai-infra-from-constraints/) | 67 章 · 68 个动画 · 222 张复习卡片 | [源码](https://github.com/wikieden/ai-infra-from-constraints) |
 | AI Agent | [从零造 Agent Harness](https://wikieden.github.io/agent-harness-from-scratch/) | 18 章 · 18 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/agent-harness-from-scratch) |
 | 强化学习 | [从零学强化学习](https://wikieden.github.io/rl-from-scratch/) | 24 章 · 33 个动画 · 42 张复习卡片 | [源码](https://github.com/wikieden/rl-from-scratch) |
 |  | [机器人运控与强化学习](https://wikieden.github.io/robot-motion-rl/) | 18 章 · 18 个动画 · 36 张复习卡片 | [源码](https://github.com/wikieden/robot-motion-rl) |
