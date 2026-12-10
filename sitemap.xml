@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://wikieden.github.io/ai-books/frontier/</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/glossary.html</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/graph/</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/</loc></url>
+<url><loc>https://wikieden.github.io/ai-books/radar/frontier/</loc></url>
+<url><loc>https://wikieden.github.io/ai-books/radar/</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/routes/agentic-robotics.html</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/routes/ai-agent.html</loc></url>
 <url><loc>https://wikieden.github.io/ai-books/routes/bfm.html</loc></url>
