@@ -227,6 +227,13 @@
     $('ioPan').style.display = w < bb.w - 4 || h < bb.h - 4 ? '' : 'none';
     applyVB();
   }
+  function focus(id) {
+    const e = S.nEls[id] && S.nEls[id].querySelector('.nb, .gfb'); if (!e || !S.vb) return;
+    const b = e.getBBox(), r = $('ioSvg').getBoundingClientRect(), ar = (r.width || 800) / (r.height || 500);
+    const w = Math.min(S.vb.w, Math.max(1300, b.width * 5)), h = w / ar;
+    S.vb = {x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - h / 2, w, h};
+    $('ioPan').style.display = ''; applyVB();
+  }
   function highlight() {
     const st = graph().steps;
     const raw = S.step >= 0 && st ? st[S.step][0] : (S.sel ? [S.sel] : []);
@@ -277,7 +284,7 @@ ${n.noise ? `<dt>训练噪声</dt><dd>${esc(n.noise)}</dd>` : ''}${n.idx ? `<dt>
 ${n.how || n.src ? `<dt>真机怎么来</dt><dd>${esc(n.src || '')} ${esc(n.how || '')}</dd>` : ''}<dt>${esc(S.m.modes[1])}时</dt><dd>${life}</dd>
 <dt>核对</dt><dd>${esc(v)}</dd>${n.code ? `<dt>代码</dt><dd><code>${esc(n.code)}</code></dd>` : ''}</dl>
 ${segView(segs, dim)}${n.note ? `<p class="note">${esc(n.note)}</p>` : ''}
-<div class="ibtn">${isG ? `<button class="btn p" id="ioTog">${isOpen(id) ? '收起这个组' : '展开这个组'}</button>` : ''}${n.sub ? `<button class="btn p" id="ioDown">进入下一层 →</button>` : ''}${parent ? `<button class="btn" id="ioPar">收起所在组「${esc(parent.t)}」</button>` : ''}</div>`;
+<div class="ibtn">${isG ? `<button class="btn p" id="ioTog">${isOpen(id) ? '收起这个组' : '展开这个组'}</button>` : ''}${n.sub ? `<button class="btn p" id="ioDown">进入下一层 →</button>` : ''}${parent ? `<button class="btn" id="ioPar">收起所在组「${esc(parent.t)}」</button>` : ''}<button class="btn" id="ioLink">复制本项链接</button></div>`;
     const ins = $('ioInsp');
     ins.querySelectorAll('.segs li').forEach(li => li.onclick = e => {
       if (e.target.classList.contains('go')) { e.preventDefault(); const mid = li.dataset.go; openSet().add(id); S.sel = mid; drawGraph(false); inspect(mid); return; }
@@ -287,10 +294,16 @@ ${segView(segs, dim)}${n.note ? `<p class="note">${esc(n.note)}</p>` : ''}
     if (isG) $('ioTog').onclick = () => toggle(id);
     if (n.sub) $('ioDown').onclick = () => down(n);
     if (parent) $('ioPar').onclick = () => { S.sel = parent.id; toggle(parent.id); };
+    $('ioLink').onclick = e => {
+      url(); const b = e.target, done = t => { b.textContent = t; setTimeout(() => { b.textContent = '复制本项链接'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => done('已复制'), () => done('复制失败，请从地址栏复制'));
+      else done('请从地址栏复制');
+    };
+    url();
   }
   function toggle(gid) {
     const o = openSet(); if (o.has(gid)) o.delete(gid); else o.add(gid);
-    S.step = -1; stopPlay(); drawGraph(false); inspect(S.sel); caption();
+    S.step = -1; stopPlay(); drawGraph(false); inspect(S.sel); caption(); url();
   }
   function down(n) { if (!n || !n.sub) return; S.stack.push(n.sub); S.sel = null; S.step = -1; render(true); }
 
@@ -370,6 +383,11 @@ ${segView(segs, dim)}${n.note ? `<p class="note">${esc(n.note)}</p>` : ''}
     if (S.mode) p.set('mode', '2');
     if (S.view !== 'graph') p.set('v', S.view);
     if (S.view === 'compare' && S.cmp) p.set('c', S.cmp);
+    if (S.view === 'graph') {
+      const o = [...openSet()].sort(), d = groupsOf(graph()).filter(x => x.open).map(x => x.id).sort();
+      if (o.join() !== d.join()) p.set('open', o.join(','));
+      if (S.sel) p.set('n', S.sel);
+    }
     history.replaceState(null, '', '?' + p.toString());
   }
   function open(id, keep) {
@@ -445,6 +463,11 @@ ${segView(segs, dim)}${n.note ? `<p class="note">${esc(n.note)}</p>` : ''}
   S.stack = ['root', ...gs]; S.mode = q.get('mode') === '2' ? 1 : 0;
   S.view = ['table', 'compare'].includes(q.get('v')) ? q.get('v') : 'graph'; S.cmp = q.get('c');
   if (q.has('capture')) document.documentElement.classList.add('cap');
+  const gIds = new Set(groupsOf(graph()).map(x => x.id));
+  if (q.has('open')) S.open[gkey()] = new Set(q.get('open').split(',').filter(x => gIds.has(x)));
+  const pick = q.get('n') && findAny(q.get('n'));
+  if (pick) { S.sel = pick.id; if (pick.grp) openSet().add(pick.grp); if (gIds.has(pick.id)) openSet().add(pick.id); }
   open(S.m.id, true);
-  window.IO_BOARD = {go, open, toggle, state: S};
+  if (pick) { if (S.view === 'graph') focus(rep(pick.id)); $('ioMain').scrollIntoView(); }
+  window.IO_BOARD = {go, open, toggle, focus, state: S};
 })();
