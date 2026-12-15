@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-23 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 567 章、589 个动画、1415 张复习卡片。
+23 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 568 章、589 个动画、1415 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
@@ -27,7 +27,7 @@
 |  | [从工具到自我进化](https://wikieden.github.io/self-improving-robots/) | 14 章 · 14 个动画 · 28 张复习卡片 | [源码](https://github.com/wikieden/self-improving-robots) |
 | 机器人系统 | [机器人软硬件架构](https://wikieden.github.io/robot-architecture/) | 10 章 · 14 个动画 · 40 张复习卡片 | [源码](https://github.com/wikieden/robot-architecture) |
 |  | [从零学 ROS 2](https://wikieden.github.io/ros2-from-scratch/) | 20 章 · 21 个动画 · 47 张复习卡片 | [源码](https://github.com/wikieden/ros2-from-scratch) |
-|  | [机器人仿真：从基本算法到应用](https://wikieden.github.io/robot-sim-from-scratch/) | 28 章 · 28 个动画 · 86 张复习卡片 | [源码](https://github.com/wikieden/robot-sim-from-scratch) |
+|  | [机器人仿真：从基本算法到应用](https://wikieden.github.io/robot-sim-from-scratch/) | 29 章 · 28 个动画 · 86 张复习卡片 | [源码](https://github.com/wikieden/robot-sim-from-scratch) |
 |  | [AI Infra 扩展 · 机器人端侧推理](https://wikieden.github.io/robot-edge-inference/) | 8 章 · 8 个动画 · 16 张复习卡片 | [源码](https://github.com/wikieden/robot-edge-inference) |
 
 ## 联系与合作
