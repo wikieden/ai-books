@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-24 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 598 章、619 个动画、1505 张复习卡片。
+24 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 602 章、623 个动画、1517 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 |  | [从零学 ROS 2](https://wikieden.github.io/ros2-from-scratch/) | 20 章 · 21 个动画 · 47 张复习卡片 | [源码](https://github.com/wikieden/ros2-from-scratch) |
 |  | [机器人仿真：从基本算法到应用](https://wikieden.github.io/robot-sim-from-scratch/) | 34 章 · 33 个动画 · 101 张复习卡片 | [源码](https://github.com/wikieden/robot-sim-from-scratch) |
 |  | [AI Infra 扩展 · 机器人端侧推理](https://wikieden.github.io/robot-edge-inference/) | 8 章 · 8 个动画 · 16 张复习卡片 | [源码](https://github.com/wikieden/robot-edge-inference) |
-|  | [具身智能与多模态推理引擎](https://wikieden.github.io/embodied-inference-engines/) | 25 章 · 25 个动画 · 75 张复习卡片 | [源码](https://github.com/wikieden/embodied-inference-engines) |
+|  | [具身智能与多模态推理引擎](https://wikieden.github.io/embodied-inference-engines/) | 29 章 · 29 个动画 · 87 张复习卡片 | [源码](https://github.com/wikieden/embodied-inference-engines) |
 
 ## 联系与合作
 
