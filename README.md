@@ -2,11 +2,12 @@
 
 **在线阅读：<https://wikieden.github.io/ai-books/>**
 
-24 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 602 章、623 个动画、1520 张复习卡片。
+25 本对话式讲义：一次讲一个小概念，白话类比 → 公式 → 例子，每章配可交互动画和复习卡片。共 610 章、631 个动画、1536 张复习卡片。
 
 | 领域 | 书 | 规模 | 源码 |
 |---|---|---|---|
 | 数学基础 | [数学与实验统计](https://wikieden.github.io/math-and-eval-stats/) | 66 章 · 66 个动画 · 215 张复习卡片 | [源码](https://github.com/wikieden/math-and-eval-stats) |
+|  | [从零读懂 MLP](https://wikieden.github.io/mlp-from-scratch/) | 8 章 · 8 个动画 · 16 张复习卡片 | [源码](https://github.com/wikieden/mlp-from-scratch) |
 |  | [经典算法一图流](https://wikieden.github.io/classic-algorithms/) | 32 章 · 32 个动画 | [源码](https://github.com/wikieden/classic-algorithms) |
 | 大模型基础 | [从零读懂 Transformer](https://wikieden.github.io/transformer-visual/) | 24 章 · 24 个动画 · 70 张复习卡片 | [源码](https://github.com/wikieden/transformer-visual) |
 |  | [超越 Transformer](https://wikieden.github.io/beyond-transformer/) | 51 章 · 51 个动画 · 84 张复习卡片 | [源码](https://github.com/wikieden/beyond-transformer) |
